@@ -1,0 +1,78 @@
+# Course databases
+
+## Decision
+
+AdventureWorks 2022 is the main dataset for realistic relational reads and relationship examples. It is already used by the [Nextorm sample project](https://github.com/AlexeyShirshov/nextorm/tree/c724f1fb1b53d83399d8d395c77078bf7aa7c4d1/examples/nextorm.examples.mssql.adventureworks). Reuse its official dataset, provisioning and mappings; do not create a second full sales schema.
+
+SQLite in memory remains the default for the first query and isolated write demos. Aviasales (PostgreSQL) and Hits (ClickHouse) are available through the existing upstream examples for provider-specific topics. Dedicated vector/sharding fixtures are still to be designed.
+
+## Relationship map
+
+```mermaid
+erDiagram
+    CUSTOMER ||--o{ SALES_ORDER_HEADER : places
+    SALES_ORDER_HEADER ||--|{ SALES_ORDER_DETAIL : contains
+    PRODUCT ||--o{ SALES_ORDER_DETAIL : referenced_by
+    CUSTOMER {
+        int CustomerID PK
+        string AccountNumber
+    }
+    SALES_ORDER_HEADER {
+        int SalesOrderID PK
+        int CustomerID FK
+        datetime OrderDate
+    }
+    SALES_ORDER_DETAIL {
+        int SalesOrderID PK, FK
+        int SalesOrderDetailID PK
+        int ProductID
+        int SpecialOfferID
+        smallint OrderQty
+        decimal UnitPrice
+    }
+    PRODUCT {
+        int ProductID PK
+        string Name
+        decimal ListPrice
+    }
+```
+
+Actual tables are Sales.Customer, Sales.SalesOrderHeader, Sales.SalesOrderDetail and Production.Product. The logical M:N relation is order ↔ product through order detail; the real AdventureWorks schema relates detail to SpecialOfferProduct using SpecialOfferID and ProductID. The logical join to Production.Product uses ProductID. SalesOrderDetail has a composite primary key (SalesOrderID, SalesOrderDetailID) rather than (SalesOrderID, ProductID). An order can contain more than one line for the same product; do not assume uniqueness of the order/product pair. The junction also stores quantity, price and discount.
+
+For a dedicated M:N demo define a writable product collection on an order model and explicitly register HasManyThrough<Product, OrderDetail, int, int> with the principal and junction key selectors. The [relationship guide](https://github.com/AlexeyShirshov/nextorm/blob/c724f1fb1b53d83399d8d395c77078bf7aa7c4d1/docs/ru/relationships/relationships.md#many-to-many-через-junction) documents HasManyThrough and JoinInto. Verify single-query LoadWith support and duplicate semantics against the selected released version before recording. Use normal joins when junction payload is part of the output.
+
+## AdventureWorks: reuse an existing server (preferred)
+
+If the sample database is already accessible, use the same connection string. In PowerShell:
+
+```powershell
+$env:ADVENTUREWORKS_CONNECTION = '<your local demo connection string>'
+```
+
+In Bash:
+
+```bash
+read -rs -p 'AdventureWorks connection string: ' ADVENTUREWORKS_CONNECTION
+echo
+export ADVENTUREWORKS_CONNECTION
+```
+
+Use a local demo instance only. Never commit or record the connection string. Run [verify.sql](adventureworks/verify.sql) against AdventureWorks using an SQL client before recording. The example's existing generated mappings are [here](https://github.com/AlexeyShirshov/nextorm/blob/c724f1fb1b53d83399d8d395c77078bf7aa7c4d1/examples/nextorm.examples.mssql.adventureworks/Generated/AdventureWorksRepositoryContext.g.cs).
+
+## AdventureWorks: provision through the existing example
+
+The upstream example restores AdventureWorks2022.bak via Testcontainers and caches it in the named volume nextorm-examples-adventureworks-data. It downloads the official backup once. The upstream example disposes its container when it exits, so it is not itself a permanent database service. To run independent course demos against the same live container, use [the course database host](adventureworks/README.md), which links the upstream DemoDatabase.cs rather than duplicating provisioning logic.
+
+Avoid concurrent access to the named volume from multiple SQL Server containers. Do not set NEXTORM_EXAMPLES_RELOAD=true unless you intentionally want to delete that upstream example volume. Use a disposable SQLite database or a separate disposable server/database for INSERT/UPDATE/DELETE/transactions. The shared AdventureWorks dataset is read-only by course convention.
+
+## SQLite Quickstart
+
+[quickstart.sql](sqlite/quickstart.sql) contains the same two customers and three orders as the [official Nextorm quickstart](https://github.com/AlexeyShirshov/nextorm/blob/c724f1fb1b53d83399d8d395c77078bf7aa7c4d1/docs/ru/getting-started/02-quickstart.md). Each demo should initialize a fresh SQLite in-memory database, keep its connection alive throughout the example, and dispose it after execution. Enable foreign keys for isolated write demos. The pilot can use the official Nextorm batch initialization directly instead of loading the SQL file.
+
+## Provider-specific examples
+
+- [Aviasales](https://github.com/AlexeyShirshov/nextorm/tree/c724f1fb1b53d83399d8d395c77078bf7aa7c4d1/examples/nextorm.examples.postgres.aviasales) — PostgreSQL Pro bookings dataset, analytical SQL and window functions.
+- [Hits](https://github.com/AlexeyShirshov/nextorm/tree/c724f1fb1b53d83399d8d395c77078bf7aa7c4d1/examples/nextorm.examples.clickhouse.analytics) — ClickHouse analytics.
+- [OpenCode report](https://github.com/AlexeyShirshov/nextorm/tree/c724f1fb1b53d83399d8d395c77078bf7aa7c4d1/examples/nextorm.examples.oc-report) — SQLite and NativeAOT reference.
+
+No provider has been provisioned in the course repository yet. The initial course database host requires a local upstream checkout, NuGet restore, a running container runtime and the database backup.
