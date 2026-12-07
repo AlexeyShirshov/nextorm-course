@@ -4,7 +4,7 @@
 
 AdventureWorks 2022 is the main dataset for realistic relational reads and relationship examples. It is already used by the [Nextorm sample project](https://github.com/AlexeyShirshov/nextorm/tree/c724f1fb1b53d83399d8d395c77078bf7aa7c4d1/examples/nextorm.examples.mssql.adventureworks). Reuse its official dataset, provisioning and mappings; do not create a second full sales schema.
 
-SQLite in memory remains the default for the first query and isolated write demos. Aviasales (PostgreSQL) and Hits (ClickHouse) are available through the existing upstream examples for provider-specific topics. Dedicated vector/sharding fixtures are still to be designed.
+Episode 02 uses a hand-written CSV with FileContext. SQLite in memory remains available for the first relational query and isolated write demos. Aviasales (PostgreSQL) and Hits (ClickHouse) are available through the existing upstream examples for provider-specific topics. Dedicated vector/sharding fixtures are still to be designed.
 
 ## Relationship map
 
@@ -79,7 +79,7 @@ Avoid concurrent access to the named volume from multiple SQL Server containers.
 
 ## SQLite Quickstart
 
-[quickstart.sql](sqlite/quickstart.sql) contains the same two customers and three orders as the [official Nextorm quickstart](https://github.com/AlexeyShirshov/nextorm/blob/c724f1fb1b53d83399d8d395c77078bf7aa7c4d1/docs/ru/getting-started/02-quickstart.md). Each demo should initialize a fresh SQLite in-memory database, keep its connection alive throughout the example, and dispose it after execution. Enable foreign keys for isolated write demos. The pilot embeds quickstart.sql in the Demo project and initializes a caller-owned SQLite connection through DemoDatabase.Open() before building its first SELECT. Keep fixture preparation out of the recording; do not demonstrate batch setup in episode 02.
+[quickstart.sql](sqlite/quickstart.sql) contains the same two customers and three orders as the [official Nextorm quickstart](https://github.com/AlexeyShirshov/nextorm/blob/c724f1fb1b53d83399d8d395c77078bf7aa7c4d1/docs/ru/getting-started/02-quickstart.md). Each demo should initialize a fresh SQLite in-memory database, keep its connection alive throughout the example, and dispose it after execution. Enable foreign keys for isolated write demos. The optional [SQLite follow-on demo](../../episodes/02-getting-started/SqliteDemo/) embeds quickstart.sql and initializes a caller-owned connection before its first SELECT. The pilot itself uses [orders.csv](../../episodes/02-getting-started/Demo/orders.csv) directly through FileContext and requires no database.
 
 ## Provider-specific examples
 

@@ -1,21 +1,18 @@
-# Getting Started demo
+# Getting Started — CSV
 
-Requires .NET 11 and NuGet access. Run from this directory:
+Requires .NET 11 and NuGet access. No database server, SQLite provider or container.
 
 ```shell
 dotnet run
 ```
 
-Expected output:
+Run from this directory, or use `dotnet run --project episodes/02-getting-started/Demo` from the repository root. Expected output:
 
 ```text
-Order 1: Paid
-Order 2: Pending
-Order 3: Paid
+1: Paid
+3: Paid
 ```
 
-- Program.cs: one typed SELECT and its result.
-- Order.cs: ordinary mapped class.
-- DemoDatabase.cs: prepares an in-memory SQLite connection using the shared SQL fixture embedded during build. It is recording infrastructure, not a Nextorm API example. The SQLite provider supplies Microsoft.Data.Sqlite transitively.
+Edit the source `orders.csv` in a text editor. Append `4,Paid,1800`, save and rerun with build enabled. The project copies the source CSV next to the executable on each build, so the file is resolved consistently from any working directory. Expected output adds `4: Paid`. Restore the source CSV after testing.
 
-No server or container required. No batches, Nextorm inserts, raw SQL APIs or entity interfaces in the demonstrated query. SQL logging is covered in episode 20. Local build/run of this revised demo remains to be verified.
+The plain Order class maps by exact header/property name; no attributes. FileContext reads the file directly and is read-only. See [the v1.1.3 documentation](https://github.com/AlexeyShirshov/nextorm/blob/v1.1.3/docs/guide/30-streaming-data.md#query-a-local-csv-or-excel-file). Local build and runtime verification of this revision are pending.

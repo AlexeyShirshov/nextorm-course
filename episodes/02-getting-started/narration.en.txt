@@ -1,13 +1,15 @@
-In this episode, we will execute our first query using Nextorm. We already have a small SQLite database with three orders. Our task is simple: retrieve the order identifier and status. No database server is required.
+Let's run our first Nextorm query without installing a database or even a database provider. We will use a small CSV file containing three orders. Our task is to find the paid orders and display them in order of their identifiers.
 
-We use a .NET eleven console application and two NuGet packages: nextorm and nextorm dot sqlite. The first is the query engine. The second connects it to SQLite. Both references are pinned to version one point one point three in this course. The complete project, including sample data, is available in the repository.
+We only need a .NET eleven console application and the nextorm NuGet package. This course uses version one point one point three, which introduced the file context. No SQLite package or database server is needed.
 
-For this example, the course provides an already initialized SQLite connection. That helper only creates the sample data. We pass the connection to a SQLite data context, which is the entry point for our Nextorm queries.
+Here is our data. The first line contains the column names. The next three lines are just comma separated values. Two orders are paid, and one is pending. Notice that the order identifiers are not sorted. You can create this file yourself in any text editor.
 
-Now look at the order model. It is an ordinary C sharp class. The SQL table attribute identifies the table. The column attributes connect each property to a database column. We have an identifier, a status, and a total in cents. We only need the identifier and status in this query.
+To read the file, we describe a row with an ordinary C sharp class. Each column name matches the corresponding public property exactly. No mapping attributes are required. The numeric values are read as integers, and the status as a string.
 
-The query begins with From of Order. This tells Nextorm which mapped table to use. Order by sorts the rows by their identifier. Select defines the result shape. Here, we request two properties, not the whole order. To list async executes the query and returns the rows as a list of anonymous objects. Nextorm takes care of SQL generation and reading the result. Notice how the method chain describes the same operations we would normally write in a select statement.
+File context dot CSV points Nextorm at the file. The project copies the file next to the executable, so we use that path. From of Order gives us a typed query. Where keeps only paid orders. Order by sorts them by identifier. To list reads the matching rows into a list. We can then use these objects in ordinary C sharp code. This query reads the file directly; it does not generate SQL.
 
-Run the application. We get three orders. Their identifiers are sorted, and each row contains exactly the identifier and status that we requested. We can now use these results just like any other C sharp objects.
+Run the application. We get orders one and three. The pending order was excluded, and the results are sorted even though the source file is not.
 
-That is the basic Nextorm workflow: connect to a database, describe the data, write a typed query, and execute it. The sample project is linked below. In later episodes, we will look at additional query operators, alternative mapping techniques, and more advanced features.
+Let's add one more paid order to the CSV and run the same program again. The new order appears without any changes to the query. This is a read-only file context: we changed the source file ourselves, not through Nextorm.
+
+That is the basic pattern: describe the data, select a source, build a typed query, and execute it. In later episodes, we will move to relational databases and see how Nextorm translates queries into SQL.

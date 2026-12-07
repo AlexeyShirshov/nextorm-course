@@ -1,14 +1,13 @@
 using NextORM.Core;
-using NextORM.Sqlite;
 
-using var connection = DemoDatabase.Open();
-using var db = new SqliteDataContext(
-    connection, new DataContextBuilder());
+var path = Path.Combine(
+    AppContext.BaseDirectory, "orders.csv");
 
-var orders = await db.From<Order>()
+var orders = FileContext.Csv(path)
+    .From<Order>()
+    .Where(o => o.Status == "Paid")
     .OrderBy(o => o.Id)
-    .Select(o => new { o.Id, o.Status })
-    .ToListAsync();
+    .ToList();
 
 foreach (var order in orders)
-    Console.WriteLine($"Order {order.Id}: {order.Status}");
+    Console.WriteLine($"{order.Id}: {order.Status}");

@@ -1,40 +1,41 @@
 # 02 — Getting Started
 
-Status: simplified script and demo prepared (technical pilot); build/run and rehearsal pending. Target duration: 4:00 (3–5 minutes acceptable).
+Status: CSV-first script and demo prepared (technical pilot); build/run and rehearsal pending. Target duration: 3:50 (3–5 minutes acceptable).
 
 ## Learning outcome
 
-Run one typed SELECT on an already initialized SQLite database without a database server. Use a mapped class, not an interface. Hide fixture setup; reserve DML, batches, raw SQL, and logging for other episodes.
+Query a hand-written CSV using Nextorm FileContext, a plain C# row class and a short typed query. Introduce filtering, sorting and materialization without any database setup or mapping attributes. Relational SQL generation, providers, DML and advanced features belong in subsequent episodes.
 
 ## Storyboard
 
 | Time | Screen and narration intent |
 |---|---|
-| 00:00–00:20 | Show title, then a short preview of the query. No fixture implementation on screen. |
-| 00:20–00:55 | Show Demo.csproj and the two package references. Optionally show the install commands as a short terminal clip; no long restore or project creation. |
-| 00:55–01:20 | In Program.cs highlight DemoDatabase.Open and SqliteDataContext. Do not open the fixture code. |
-| 01:20–02:05 | Open Order.cs. Highlight the three properties and table/column mapping. Keep class definition visible. |
-| 02:05–03:05 | Return to Program.cs. Reveal or highlight From, OrderBy, Select, ToListAsync in sequence. Show the equivalent SQL as a reference only, if useful. |
-| 03:05–03:35 | Run dotnet run --no-build. Show three expected lines; no other output. |
-| 03:35–04:00 | Show final query and repository link. End card 2–3 seconds. |
+| 00:00–00:20 | Show title and the CSV file. |
+| 00:20–00:45 | Show the single PackageReference in Demo.csproj; optionally show dotnet add package nextorm --version 1.1.3 in a scratch project. |
+| 00:45–01:20 | Open orders.csv and type or reveal the header and three rows. Save it. Do not show any SQL or fixture code. |
+| 01:20–01:50 | Open Order.cs and show all three properties. Explain the implicit public parameterless constructor. |
+| 01:50–02:40 | Show Program.cs. Highlight the file context, From, Where, OrderBy and ToList in order. Keep the final query visible. |
+| 02:40–03:05 | Run dotnet run --project episodes/02-getting-started/Demo from the repository root, or dotnet run from Demo. Show 1: Paid and 3: Paid. |
+| 03:05–03:35 | Append 4,Paid,1800 to the source orders.csv and save. Run the same command with build enabled. Show 1, 3 and 4. After recording, remove the extra row and rerun to restore the baseline. |
+| 03:35–03:50 | Show final query and repository link. |
 
 ## Production materials
 
 - [Recording script](script.md)
 - [English narration](narration.en.txt)
-- [Demo project](Demo/)
+- [CSV demo](Demo/)
+- [Optional SQLite follow-on example](SqliteDemo/)
 - [YouTube metadata draft](youtube.md)
 
 ## Reference
 
-- [Official Nextorm documentation](https://github.com/AlexeyShirshov/nextorm/blob/v1.1.3/docs/ru/guide/02-projections.md)
+- [Official FileContext documentation at v1.1.3](https://github.com/AlexeyShirshov/nextorm/blob/v1.1.3/docs/guide/30-streaming-data.md#query-a-local-csv-or-excel-file)
 
 ## Preparation and acceptance
 
-- [x] Pin Nextorm 1.1.3 and .NET 11; no server required.
-- [ ] Create a reproducible Demo project with synthetic data; build and run it.
-- [ ] Verify the actual output against the shared fixture; label any shown SQL as equivalent SQL, not a captured trace.
-- [ ] Write and review narration script; adjust timing after recording.
-- [ ] Record and edit; check legibility, audio, subtitles and duration.
-- [ ] Prepare youtube.md with title, description, links and final chapter timestamps.
+- [x] Pin Nextorm 1.1.3 and .NET 11; no server or database provider required.
+- [ ] Build and run the revised demo and verify the baseline and edited CSV outputs.
+- [ ] Review narration and rehearse.
+- [ ] Record and edit; check phone legibility, audio, subtitles and duration.
+- [ ] Finalize YouTube metadata.
 - [ ] Publish unlisted for review, then public; record URL in episode index.
