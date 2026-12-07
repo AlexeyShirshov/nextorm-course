@@ -8,22 +8,21 @@ Nextorm #02 — Getting Started with C# and SQLite
 
 ## Description
 
-Run your first strongly typed SQL query using Nextorm, a data access library for .NET. In this episode, we create a console application, install the SQLite provider, map two tables, and query an in-memory database. No database server is required.
+Run your first strongly typed SQL query using Nextorm, a data access library for .NET. In this episode, we create a console application, install the SQLite provider, map an ordinary C# class and execute one typed query on a prepared in-memory database. No database server is required.
 
 Source code: https://github.com/AlexeyShirshov/nextorm-course/tree/main/episodes/02-getting-started/Demo
 Nextorm version: 1.1.3
-Documentation: https://github.com/AlexeyShirshov/nextorm/blob/v1.1.3/docs/ru/getting-started/02-quickstart.md
+Documentation: https://github.com/AlexeyShirshov/nextorm/blob/v1.1.3/docs/ru/guide/02-projections.md
 GitHub: https://github.com/AlexeyShirshov/nextorm
 NuGet: https://www.nuget.org/packages/nextorm/1.1.3
 
 00:00 Introduction
-00:20 Install Nextorm
-00:55 SQLite data context
-01:30 Entity mapping
-02:10 Initialize sample data
-02:55 Build a typed query
-03:30 Run and inspect SQL
-04:10 Summary
+00:20 NuGet packages
+00:55 Data context
+01:20 Entity mapping
+02:05 Build the query
+03:05 Execute
+03:35 Summary
 
 #dotnet #csharp #nextorm #sqlite #sql
 

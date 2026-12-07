@@ -79,7 +79,7 @@ Avoid concurrent access to the named volume from multiple SQL Server containers.
 
 ## SQLite Quickstart
 
-[quickstart.sql](sqlite/quickstart.sql) contains the same two customers and three orders as the [official Nextorm quickstart](https://github.com/AlexeyShirshov/nextorm/blob/c724f1fb1b53d83399d8d395c77078bf7aa7c4d1/docs/ru/getting-started/02-quickstart.md). Each demo should initialize a fresh SQLite in-memory database, keep its connection alive throughout the example, and dispose it after execution. Enable foreign keys for isolated write demos. The pilot can use the official Nextorm batch initialization directly instead of loading the SQL file.
+[quickstart.sql](sqlite/quickstart.sql) contains the same two customers and three orders as the [official Nextorm quickstart](https://github.com/AlexeyShirshov/nextorm/blob/c724f1fb1b53d83399d8d395c77078bf7aa7c4d1/docs/ru/getting-started/02-quickstart.md). Each demo should initialize a fresh SQLite in-memory database, keep its connection alive throughout the example, and dispose it after execution. Enable foreign keys for isolated write demos. The pilot embeds quickstart.sql in the Demo project and initializes a caller-owned SQLite connection through DemoDatabase.Open() before building its first SELECT. Keep fixture preparation out of the recording; do not demonstrate batch setup in episode 02.
 
 ## Provider-specific examples
 

@@ -1,13 +1,12 @@
 # Getting Started demo
 
-Requires the .NET 11 SDK and NuGet access. No external database.
+Requires .NET 11 and NuGet access. Run from this directory:
 
 ```shell
 dotnet run
-dotnet run -- --sql
 ```
 
-Run from this directory. The optional flag prints generated batch SQL, then the results. Expected output without the flag:
+Expected output:
 
 ```text
 Order 1: Paid
@@ -15,4 +14,8 @@ Order 2: Pending
 Order 3: Paid
 ```
 
-Source follows the [v1.1.3 Quickstart](https://github.com/AlexeyShirshov/nextorm/blob/v1.1.3/docs/ru/getting-started/02-quickstart.md). The optional SQL preview uses the documented BatchQuery.ToSql and UseMultilineBatchSql APIs. Build and runtime verification are pending.
+- Program.cs: one typed SELECT and its result.
+- Order.cs: ordinary mapped class.
+- DemoDatabase.cs: prepares an in-memory SQLite connection using the shared SQL fixture embedded during build. It is recording infrastructure, not a Nextorm API example. The SQLite provider supplies Microsoft.Data.Sqlite transitively.
+
+No server or container required. No batches, Nextorm inserts, raw SQL APIs or entity interfaces in the demonstrated query. SQL logging is covered in episode 20. Local build/run of this revised demo remains to be verified.
