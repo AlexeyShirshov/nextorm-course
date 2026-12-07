@@ -1,0 +1,3 @@
+# Contributing to the course
+
+Keep each episode focused on a single learning outcome. Follow its plan and the official Nextorm documentation. Demo projects must pin a released package version, declare provider setup, use synthetic fixtures, and reproduce the demonstrated result. Include the build/run command and expected output. Do not introduce untested API examples, credentials, personal data or raw video files. Benchmark claims require workload, provider, versions and methodology. Submit changes through a pull request; review code, narration and documentation together. A future CI workflow should build and test each completed Demo; no CI is enabled by this initial scaffold.

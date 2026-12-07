@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+.env
+*.mp4
+*.mkv
+*.mov
+*.wav
+*.aup3
+*.mlt
+/recordings/
+/exports/
