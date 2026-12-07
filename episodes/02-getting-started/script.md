@@ -1,30 +1,30 @@
-# 02 — Getting Started
+# 02 — Начало работы (Getting Started)
 
-Status: revised CSV-first pilot; build/run and rehearsal pending.
+Статус: сценарий переведён на русский; сборка, запуск и репетиция ожидают проверки.
 
-## Objective
+## 1. Цель
 
-Execute a first typed query against a manually editable local CSV file using the Nextorm file provider. Introduce the core query workflow without database setup, SQL, mapping attributes, interfaces, inserts or batching.
+Выполнить первый типизированный запрос к локальному CSV-файлу с помощью файлового провайдера Nextorm. Познакомить зрителя с основным принципом построения запросов без настройки БД, SQL, атрибутов маппинга, интерфейсов, вставок и батчей.
 
-- Audience: .NET developers.
-- Target duration: 3:50 (3–5 minutes).
-- SDK: .NET 11; Nextorm file provider (`nextorm.file`) 1.1.4.
-- Narration: English working draft; approval and timed rehearsal pending.
-- Demo: [Demo/Program.cs](Demo/Program.cs), [Demo/Order.cs](Demo/Order.cs), [Demo/orders.csv](Demo/orders.csv).
-- Reference: [File provider documentation at v1.1.4](https://github.com/AlexeyShirshov/nextorm/blob/v1.1.4/docs/guide/39-file-queries.md).
-- The previous relational example is retained in [SqliteDemo](SqliteDemo/) as optional follow-on material, not part of this recording.
+- Аудитория: .NET-разработчики.
+- Продолжительность: 3:50 (3–5 минут).
+- Платформа: .NET 11, `nextorm.file` 1.1.4.
+- Оригинальная озвучка: русский язык, голос автора. Английская дорожка — последующий дубляж.
+- Код: [Program.cs](Demo/Program.cs), [Order.cs](Demo/Order.cs), [orders.csv](Demo/orders.csv).
+- Документация: [Запросы к локальным файлам CSV и Excel](https://github.com/AlexeyShirshov/nextorm/blob/v1.1.4/docs/ru/guide/39-file-queries.md).
+- Ранее подготовленный [SQLite-пример](SqliteDemo/) в этот ролик не входит.
 
-## Recording preparation
+## 2. Подготовка к записи
 
-Use Passenger and OBS. Open the CSV, the model and Program.cs in separate full-height editor takes. Use large fonts; hide Explorer and terminal for code shots. Do not show SQL, database provisioning or the copy-to-output configuration unless needed to explain the file path.
+Открыть в Passenger демонстрационный проект. Записывать через OBS отдельными фрагментами: CSV-файл, класс модели, код запроса и вывод терминала. Использовать крупный шрифт, скрыть Explorer и терминал во время демонстрации кода. Не показывать SQL, создание БД и настройку копирования файла, если это не нужно для пояснения пути.
 
-From repository root:
+Из корня репозитория проверить запуск:
 
 ```shell
 dotnet run --project episodes/02-getting-started/Demo
 ```
 
-For optional NuGet installation footage, use a separate scratch project:
+Если нужно записать установку пакета, использовать отдельный временный проект:
 
 ```shell
 dotnet new console -n Demo -f net11.0
@@ -32,24 +32,26 @@ cd Demo
 dotnet add package nextorm.file --version 1.1.4
 ```
 
-Use the complete course project for actual execution. Its project copies orders.csv to the output directory on build. Run with build enabled after changing the source CSV; do not use --no-build. No database or container required.
+Для исполнения использовать готовый проект курса. Он копирует `orders.csv` рядом с исполняемым файлом при сборке. После изменения исходного CSV запускать со сборкой, без `--no-build`. Контейнеры и база данных не нужны.
 
-## Recording script
+## 3. Сценарий записи
 
-| Time | Scene | Narration (verbatim draft) | Screen actions |
+Текст в колонке «Озвучивание» — текст для чтения вслух. Тайминг предварительный: после пробного чтения и записи скорректировать длительность сцен. Идентификаторы API, исходный код и имена файлов не переводить.
+
+| Время | Сцена OBS | Озвучивание | Действия на экране |
 |---|---|---|---|
-| 00:00–00:20 | Intro / Code | Let's run our first Nextorm query without installing a database or even a database provider. We will use a small CSV file containing three orders. Our task is to find the paid orders, sort them by identifier, and display each order as a JSON object on a separate line. | Show title and the CSV file. |
-| 00:20–00:45 | Code | We only need a .NET eleven console application and the nextorm dot file NuGet package. The file provider brings in the Nextorm core package automatically. We use version one point one point four. No SQLite package or database server is needed. | Show the single nextorm.file PackageReference in Demo.csproj; optionally show dotnet add package nextorm.file --version 1.1.4 in a scratch project. |
-| 00:45–01:20 | Code | Here is our data. The first line contains the column names. The next three lines are just comma separated values. Two orders are paid, and one is pending. Notice that the order identifiers are not sorted. You can create this file yourself in any text editor. | Open orders.csv and type or reveal the header and three rows. Save it. Do not show any SQL or fixture code. |
-| 01:20–01:50 | Code | To read the file, we describe a row with an ordinary C sharp class. Each column name matches the corresponding public property exactly. No mapping attributes are required. The numeric values are read as integers, and the status as a string. | Open Order.cs and show all three properties. Explain the implicit public parameterless constructor. |
-| 01:50–02:40 | Code | We create a data context with the data context builder and configure it with Use CSV. The project copies the file next to the executable, so we use that path. From of Order gives us a typed query. Where keeps only paid orders. Order by sorts them by identifier. To list reads the matching rows into a list. We use a simple foreach loop and the standard .NET JSON serializer to print each order as a separate JSON object. Nextorm reads the file directly; it does not generate SQL. | Show Program.cs. Highlight DataContextBuilder, UseCsv, CreateDataContext, From, Where, OrderBy and ToList in order. Show the foreach loop and Console.WriteLine(JsonSerializer.Serialize(order)). Keep the final query visible. |
-| 02:40–03:05 | Execution | Run the application. The output contains two JSON objects, one for order one and one for order three, including their status and total in cents. The pending order was excluded, and the results are sorted even though the source file is not. | Run dotnet run --project episodes/02-getting-started/Demo from the repository root, or dotnet run from Demo. Show two JSON objects, one per line, for orders 1 and 3. |
-| 03:05–03:35 | Code / Execution | Let's add one more paid order to the CSV and run the same program again. The new order appears without any changes to the query. This is a read-only file context: we changed the source file ourselves, not through Nextorm. | Append 4,Paid,1800 to the source orders.csv and save. Run the same command with build enabled. Show three JSON objects, one per line, for orders 1, 3 and 4. After recording, remove the extra row and rerun to restore the baseline. |
-| 03:35–03:50 | Outro | That is the basic pattern: describe the data, select a source, build a typed query, and execute it. In later episodes, we will move to relational databases and see how Nextorm translates queries into SQL. | Show final query and repository link. |
+| 00:00–00:20 | Intro / Code | В этом ролике мы выполним первый запрос с помощью Nextorm. Для этого даже не нужна база данных. Возьмём обычный CSV-файл с тремя заказами. Найдём оплаченные заказы, отсортируем их по идентификатору и выведем каждый в формате JSON. | Показать название эпизода и открыть `orders.csv`. |
+| 00:20–00:45 | Code | Нам понадобится консольное приложение на .NET 11 и пакет `nextorm.file`. Он автоматически подключает основной пакет Nextorm. В этом примере используем версию 1.1.4. Устанавливать сервер базы данных или подключать SQLite не нужно. | Открыть `Demo.csproj`, выделить ссылку на пакет `nextorm.file`. При необходимости показать команду установки в отдельном временном проекте. |
+| 00:45–01:20 | Code | Вот наши исходные данные. В первой строке перечислены имена колонок. Дальше идут три заказа, значения разделены запятыми. Два заказа оплачены, один ожидает оплаты. Обратите внимание: идентификаторы записаны не по порядку. Такой файл можно создать вручную в любом текстовом редакторе. | Открыть `orders.csv`. Набрать или последовательно показать заголовок и три строки, сохранить файл. Не показывать SQL и вспомогательную инфраструктуру. |
+| 01:20–01:50 | Code | Чтобы читать данные из файла, опишем строку обычным классом C#. Имена его свойств должны совпадать с именами колонок, включая регистр. Никаких атрибутов маппинга не требуется. Идентификатор и сумма имеют целочисленный тип, а статус — строковый. У класса есть конструктор без параметров. | Открыть `Order.cs`. Показать три свойства и объяснить, что конструктор без параметров создаётся автоматически. |
+| 01:50–02:40 | Code | Теперь создадим контекст данных. С помощью `DataContextBuilder` и метода `UseCsv` укажем наш файл. Проект копирует его в каталог приложения, поэтому путь строим относительно этого каталога. Метод `From` задаёт тип строк. С помощью `Where` оставляем только оплаченные заказы, а `OrderBy` сортирует их по идентификатору. Метод `ToList` выполняет запрос и возвращает список объектов. Дальше в обычном цикле `foreach` сериализуем каждый заказ отдельно и выводим полученный JSON. В данном случае Nextorm работает непосредственно с файлом и не генерирует SQL. | Открыть `Program.cs`. Последовательно выделить `DataContextBuilder`, `UseCsv`, `CreateDataContext`, `From`, `Where`, `OrderBy`, `ToList`. Показать цикл `foreach` и `Console.WriteLine(JsonSerializer.Serialize(order))`. |
+| 02:40–03:05 | Execution | Запустим приложение. Получили два JSON-объекта: заказы с идентификаторами один и три. В каждом есть статус и сумма в центах. Неоплаченный заказ в результат не попал. При этом результат отсортирован, хотя исходные строки файла расположены в другом порядке. | Запустить `dotnet run --project episodes/02-getting-started/Demo` из корня репозитория или `dotnet run` из каталога `Demo`. Показать два JSON-объекта, по одному на строку. |
+| 03:05–03:35 | Code / Execution | Добавим в CSV ещё один оплаченный заказ и снова запустим приложение. Теперь в результате три заказа. Сам запрос мы не меняли. Обратите внимание: файловый провайдер работает только на чтение. В этом примере мы изменили исходный файл вручную, а не с помощью Nextorm. | Дополнить исходный `orders.csv` строкой `4,Paid,1800`, сохранить и повторить запуск со сборкой. Показать заказы 1, 3 и 4. После записи удалить добавленную строку и восстановить исходный набор данных. |
+| 03:35–03:50 | Outro | Вот базовый принцип работы с Nextorm: описываем данные, выбираем источник, строим типизированный запрос и выполняем его. В следующих роликах перейдём к реляционным базам данных и посмотрим, как Nextorm генерирует SQL. | Оставить итоговый запрос на экране и показать ссылку на репозиторий курса. |
 
-## Expected results
+## 4. Ожидаемые результаты
 
-Initial CSV:
+Исходный CSV:
 
 ```csv
 Id,Status,TotalCents
@@ -58,14 +60,14 @@ Id,Status,TotalCents
 1,Paid,2550
 ```
 
-Expected console output:
+Ожидаемый вывод:
 
 ```text
 {"Id":1,"Status":"Paid","TotalCents":2550}
 {"Id":3,"Status":"Paid","TotalCents":4250}
 ```
 
-Append `4,Paid,1800` to the source CSV and rerun with build enabled:
+Добавить строку `4,Paid,1800` в исходный CSV и повторить запуск со сборкой:
 
 ```text
 {"Id":1,"Status":"Paid","TotalCents":2550}
@@ -73,18 +75,25 @@ Append `4,Paid,1800` to the source CSV and rerun with build enabled:
 {"Id":4,"Status":"Paid","TotalCents":1800}
 ```
 
-Restore the three-row CSV after recording. The foreach loop serializes each object individually with the standard .NET JSON serializer after ToList(). The output is one JSON object per line, not an array. The file provider is read-only and evaluates file queries rather than generating SQL. Header names must exactly match public writable properties of the class; it has a public parameterless constructor. Do not imply support for database joins or writes on this context.
+После записи восстановить исходные три строки CSV. После `ToList()` каждый объект сериализуется отдельно стандартным сериализатором .NET в цикле `foreach`. Результат — один JSON-объект на строку, а не JSON-массив. Файловый провайдер работает только на чтение, выполняет запросы к файлу без генерации SQL. Имена заголовков должны точно совпадать с именами публичных свойств класса, доступных для записи; класс имеет публичный конструктор без параметров. Не приписывать этому контексту поддержку реляционных JOIN или изменения данных.
 
-## Editing and publishing
+## 5. Озвучивание, монтаж и дубляж
 
-Record short takes and the English narration from [narration.en.txt](narration.en.txt) separately. Keep CSV and code readable on a phone. Show the output without the IDE editor taking half the screen. Adjust timestamps after rehearsal; generate captions from the final audio. Use [youtube.md](youtube.md) and [PUBLISHING.md](../../PUBLISHING.md).
+1. Записать экран отдельными фрагментами и оригинальный голос на русском по [тексту озвучивания](narration.ru.txt).
+2. Смонтировать и проверить русский ролик: крупный код, читаемый CSV и JSON, отсутствие лишних пауз.
+3. Зафиксировать итоговый русский текст и длительности фрагментов после монтажа.
+4. Сверить и при необходимости адаптировать [английский текст](narration.en.txt) под фактическую русскую запись, подготовить английский дубляж. Модель TTS пока не выбрана; использовать только подходящую по качеству и лицензии. Не менять названия API и технический смысл.
+5. Синхронизировать английскую дорожку с тем же видеорядом, проверить произношение терминов и длительность.
+6. Подготовить русские и английские субтитры и финальные главы. Использовать [youtube.md](youtube.md) и [инструкцию по публикации](../../PUBLISHING.md).
 
-## Acceptance
+## 6. Критерии готовности
 
-- [x] One direct NuGet package, one CSV file, one plain CLR class, one typed query.
-- [x] API verified against tagged documentation and upstream FileDataContext and FileDataContextBuilderExtensions source.
-- [ ] Local restore, build and run; verify both expected outputs and restore CSV baseline.
-- [ ] Approve narration and rehearse timing.
-- [ ] Check phone readability and playback.
-- [ ] Finalize captions, thumbnail and chapter timestamps.
-- [ ] Review unlisted upload before publishing.
+- [x] Один прямой NuGet-пакет, один CSV, один обычный CLR-класс, один запрос.
+- [x] API сверены с документацией и исходниками релиза 1.1.4.
+- [x] Русский сценарий и текст озвучивания подготовлены.
+- [ ] Проверить восстановление пакетов, сборку, запуск и оба ожидаемых результата; восстановить исходный CSV.
+- [ ] Провести репетицию, уточнить тайминг, записать русский звук.
+- [ ] Проверить читаемость и воспроизведение на телефоне.
+- [ ] Подготовить английский дубляж, проверить его синхронизацию и технические термины.
+- [ ] Завершить субтитры, обложки и таймкоды.
+- [ ] Проверить ролик по ссылке до публикации.

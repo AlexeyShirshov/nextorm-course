@@ -1,41 +1,44 @@
-# 02 — Getting Started
+# 02 — Начало работы (Getting Started)
 
-Status: CSV-first script and demo prepared (technical pilot); build/run and rehearsal pending. Target duration: 3:50 (3–5 minutes acceptable).
+Статус: сценарий и демонстрационный проект подготовлены; сборка, запуск и репетиция ожидают проверки. Продолжительность — 3:50 (допустимо 3–5 минут).
 
-## Learning outcome
+## Цель эпизода
 
-Query a hand-written CSV using Nextorm's file provider (`UseCsv`), a plain C# row class and a short typed query. Introduce filtering, sorting and materialization, followed by printing each order as a separate JSON object without any database setup or mapping attributes. Relational SQL generation, providers, DML and advanced features belong in subsequent episodes.
+Выполнить типизированный запрос к CSV-файлу, созданному вручную, используя файловый провайдер Nextorm (`UseCsv`) и обычный класс C#. Показать фильтрацию, сортировку и получение объектов, а затем вывести каждый заказ отдельным JSON-объектом. Без сервера БД и атрибутов маппинга. Генерацию SQL, изменение данных, реляционные провайдеры и другие сложные возможности оставляем для следующих роликов.
 
-## Storyboard
+## План демонстрации
 
-| Time | Screen and narration intent |
+| Время | Действия на экране |
 |---|---|
-| 00:00–00:20 | Show title and the CSV file. |
-| 00:20–00:45 | Show the single nextorm.file PackageReference in Demo.csproj; optionally show dotnet add package nextorm.file --version 1.1.4 in a scratch project. |
-| 00:45–01:20 | Open orders.csv and type or reveal the header and three rows. Save it. Do not show any SQL or fixture code. |
-| 01:20–01:50 | Open Order.cs and show all three properties. Explain the implicit public parameterless constructor. |
-| 01:50–02:40 | Show Program.cs. Highlight DataContextBuilder, UseCsv, CreateDataContext, From, Where, OrderBy and ToList in order. Show the foreach loop and Console.WriteLine(JsonSerializer.Serialize(order)). Keep the final query visible. |
-| 02:40–03:05 | Run dotnet run --project episodes/02-getting-started/Demo from the repository root, or dotnet run from Demo. Show two JSON objects, one per line, for orders 1 and 3. |
-| 03:05–03:35 | Append 4,Paid,1800 to the source orders.csv and save. Run the same command with build enabled. Show three JSON objects, one per line, for orders 1, 3 and 4. After recording, remove the extra row and rerun to restore the baseline. |
-| 03:35–03:50 | Show final query and repository link. |
+| 00:00–00:20 | Показать название эпизода и открыть `orders.csv`. |
+| 00:20–00:45 | Открыть `Demo.csproj`, выделить ссылку на пакет `nextorm.file`. При необходимости показать команду установки в отдельном временном проекте. |
+| 00:45–01:20 | Открыть `orders.csv`. Набрать или последовательно показать заголовок и три строки, сохранить файл. Не показывать SQL и вспомогательную инфраструктуру. |
+| 01:20–01:50 | Открыть `Order.cs`. Показать три свойства и объяснить, что конструктор без параметров создаётся автоматически. |
+| 01:50–02:40 | Открыть `Program.cs`. Последовательно выделить `DataContextBuilder`, `UseCsv`, `CreateDataContext`, `From`, `Where`, `OrderBy`, `ToList`. Показать цикл `foreach` и `Console.WriteLine(JsonSerializer.Serialize(order))`. |
+| 02:40–03:05 | Запустить `dotnet run --project episodes/02-getting-started/Demo` из корня репозитория или `dotnet run` из каталога `Demo`. Показать два JSON-объекта, по одному на строку. |
+| 03:05–03:35 | Дополнить исходный `orders.csv` строкой `4,Paid,1800`, сохранить и повторить запуск со сборкой. Показать заказы 1, 3 и 4. После записи удалить добавленную строку и восстановить исходный набор данных. |
+| 03:35–03:50 | Оставить итоговый запрос на экране и показать ссылку на репозиторий курса. |
 
-## Production materials
+## Материалы
 
-- [Recording script](script.md)
-- [English narration](narration.en.txt)
-- [CSV demo](Demo/)
-- [Optional SQLite follow-on example](SqliteDemo/)
-- [YouTube metadata draft](youtube.md)
+- [Сценарий записи на русском](script.md)
+- [Русский текст озвучивания](narration.ru.txt)
+- [Английский текст для будущего дубляжа](narration.en.txt) — рабочая версия, сверить с окончательной русской записью.
+- [Демонстрационный проект CSV](Demo/)
+- [Дополнительный пример SQLite](SqliteDemo/)
+- [Метаданные YouTube (RU/EN)](youtube.md)
 
-## Reference
+## Документация
 
-- [Official file provider documentation at v1.1.4](https://github.com/AlexeyShirshov/nextorm/blob/v1.1.4/docs/guide/39-file-queries.md)
+- [Файловый провайдер Nextorm 1.1.4](https://github.com/AlexeyShirshov/nextorm/blob/v1.1.4/docs/ru/guide/39-file-queries.md)
 
-## Preparation and acceptance
+## Подготовка и проверка
 
-- [x] Pin nextorm.file 1.1.4 and .NET 11; no database server required.
-- [ ] Build and run the revised demo and verify the baseline and edited CSV outputs.
-- [ ] Review narration and rehearse.
-- [ ] Record and edit; check phone legibility, audio, subtitles and duration.
-- [ ] Finalize YouTube metadata.
-- [ ] Publish unlisted for review, then public; record URL in episode index.
+- [x] Зафиксированы .NET 11 и nextorm.file 1.1.4; сервер БД не нужен.
+- [x] Подготовлены русскоязычный сценарий и текст озвучивания.
+- [ ] Собрать и запустить актуальный пример; проверить исходный и изменённый CSV.
+- [ ] Прочитать сценарий вслух и уточнить тайминг.
+- [ ] Записать экран и оригинальную русскую озвучку; проверить читаемость на телефоне, звук и длительность.
+- [ ] Подготовить английский дубляж по окончательному русскому тексту и проверить синхронизацию, произношение API.
+- [ ] Подготовить финальные метаданные, субтитры и обложки RU/EN.
+- [ ] Проверить тестовую загрузку по ссылке и доступность дополнительных аудиодорожек; затем опубликовать и добавить ссылку в индекс.

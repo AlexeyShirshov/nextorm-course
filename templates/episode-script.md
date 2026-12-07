@@ -1,121 +1,120 @@
-# Episode NN — Title
+# Эпизод NN — Название
 
-> Copy this template into `episodes/NN-topic/script.md` and replace all placeholders before recording. The episode plan defines scope; this script defines the exact recording and narration.
+Скопировать в `episodes/NN-topic/script.md` и заполнить перед записью. План эпизода задаёт содержание, сценарий — точный текст и действия на экране.
 
-## 1. Episode brief
+## 1. Паспорт эпизода
 
-- **Objective:** [One specific learning outcome.]
-- **Audience:** [What the viewer already knows.]
-- **Target duration:** 3–5 minutes.
-- **Narration language:** [EN/RU; decide before recording.]
-- **Nextorm version:** [Exact released NuGet version.]
-- **Provider / .NET SDK:** [Provider, database version if applicable]; .NET 11 SDK (`net11.0`).
-- **Demo:** [Relative path to runnable project.]
-- **References:** [Official documentation for this feature.]
+- **Цель:** один конкретный результат для зрителя.
+- **Аудитория:** необходимые предварительные знания.
+- **Продолжительность:** 3–5 минут.
+- **Озвучивание:** оригинал на русском, английский дубляж после монтажа.
+- **Версия Nextorm:** точная выпущенная версия NuGet.
+- **Провайдер и платформа:** провайдер, версия БД при необходимости; .NET 11 SDK (`net11.0`).
+- **Демо:** относительный путь к исполняемому проекту.
+- **Документация:** ссылки на соответствующие разделы.
 
-## 2. Prerequisites and recording setup
+## 2. Подготовка записи
 
-- [Required packages and installation commands.]
-- [Database initialization and synthetic fixture.]
-- [Starting source file and initial state.]
-- [IDE window, font size, terminal layout and OBS scene.]
-- [Expected build/run commands.]
+- Необходимые пакеты и команды установки.
+- Источник данных и подготовка тестового набора.
+- Исходные файлы и начальное состояние.
+- Окно IDE, крупный шрифт, расположение терминала и сцены OBS.
+- Команды сборки и запуска.
 
-Record a clean starting state. Prebuild and verify the demonstration; no credentials, personal data or production connections on screen.
+Предварительно собрать и проверить пример. Не показывать пароли, персональные данные и строки подключения к рабочим БД.
 
-## 3. Recording script
+## 3. Сценарий
 
-Write the narration verbatim, not as a summary. Specify actions precisely enough that the recorder can follow the script without interpreting API usage or inventing code. Use short takes; adjust timestamps to actual speech and actions.
+Написать дословный русский текст, а не тезисы. Описать действия так, чтобы их можно было воспроизвести без додумывания API или кода. Записывать короткими дублями; тайминг уточнять по реальной записи.
 
-| Time | OBS scene | Narration (verbatim) | Screen actions | Editing notes |
+| Время | Сцена OBS | Текст озвучивания | Действия на экране | Монтаж |
 |---|---|---|---|---|
-| 00:00–00:20 | Intro / Code | [State the problem and promised result.] | [Show title and the task.] | [Opening title, if needed.] |
-| 00:20–00:50 | Code | [Explain the starting point.] | [Open exact file; highlight relevant lines.] | [Remove setup pauses.] |
-| 00:50–01:40 | Code | [Explain first implementation step.] | [Insert or reveal code block A.] | [Zoom if needed.] |
-| 01:40–02:30 | Code | [Explain next implementation step.] | [Insert or reveal code block B.] | [Highlight changed lines.] |
-| 02:30–03:10 | Code | [Explain the completed query.] | [Review relevant API calls.] | [Keep code readable.] |
-| 03:10–04:10 | Execution | [Explain actual SQL and output.] | [Run the verified command; show SQL and result.] | [Remove waiting time, not evidence.] |
-| 04:10–04:30 | Outro | [Summarize benefit and point to resources.] | [Show final result and GitHub/documentation links.] | [End title.] |
+| 00:00–00:20 | Intro / Code | Постановка задачи | Название и ожидаемый результат | Короткий титр |
+| 00:20–00:50 | Code | Исходные условия | Открыть конкретный файл и выделить нужные строки | Убрать паузы |
+| 00:50–01:40 | Code | Первый шаг реализации | Показать блок A | При необходимости приблизить |
+| 01:40–02:30 | Code | Следующий шаг | Показать блок B | Выделить изменения |
+| 02:30–03:10 | Code | Объяснение итогового запроса | Показать вызовы API | Сохранить читаемость |
+| 03:10–04:10 | Execution | Объяснение результата и SQL, если применимо | Выполнить проверенную команду | Удалить ожидание, не результат |
+| 04:10–04:30 | Outro | Вывод и ресурсы | Показать итог и ссылки | Финальный титр |
 
-The timeline is a starting point, not a required pacing rule. Split or remove rows to fit the topic. Use spoken English technical terms consistently; avoid reading long code blocks aloud.
+Тайминг ориентировочный. Названия методов и технические термины сохранять, не зачитывать большие блоки кода.
 
-## 4. Demonstration code
+## 4. Демонстрационный код
 
-The canonical code lives in the episode's Demo project. Refer to exact relative file paths and named code blocks here so the script and executable example remain in sync.
+Канонический код хранится в проекте Demo. Указать точные пути и именованные фрагменты.
 
-### Block A — [Purpose]
+### Блок A — назначение
 
-File: `Demo/Program.cs`
-
-```csharp
-// Replace with the verified demonstration fragment.
-```
-
-### Block B — [Purpose]
-
-File: `Demo/Program.cs`
+Файл: `Demo/Program.cs`
 
 ```csharp
-// Replace with the verified demonstration fragment.
+// Проверенный фрагмент демонстрации.
 ```
 
-### Commands to execute
+### Блок B — назначение
+
+Файл: `Demo/Program.cs`
+
+```csharp
+// Проверенный фрагмент демонстрации.
+```
+
+### Команды
 
 ```shell
-# Replace with the actual setup and execution commands.
+# Фактические команды подготовки и исполнения.
 ```
 
-## 5. Verified results
+## 5. Проверенные результаты
 
-### Generated SQL
+### Сгенерированный SQL (если применимо)
 
 ```sql
--- Paste actual SQL produced by the pinned version and provider.
+-- Фактический SQL выбранного провайдера и версии.
 ```
 
-### Output
+### Вывод
 
 ```text
-[Paste actual output.]
+[Фактический результат исполнения.]
 ```
 
-### Important limitations
+### Ограничения
 
-- [Provider-specific behavior, supported types, cache semantics, or other relevant constraints.]
-- [If benchmarking: versions, workload, hardware, method, measured results; distinguish assumptions from evidence.]
+- Особенности провайдера, поддерживаемые типы, семантика кэша и другие ограничения.
+- Для бенчмарков: версии, нагрузка, оборудование, методика и измеренные результаты; предположения отделять от фактов.
 
-## 6. Editing and audio
+## 6. Звук и монтаж
 
-- Record screen takes according to the storyboard.
-- Record narration separately, or use approved TTS; retain the final spoken text.
-- Remove unnecessary pauses and repeated takes; keep meaningful actions visible.
-- Use the common 1080p30 / 16:9 style; verify code legibility on a phone.
-- Generate subtitles from the final audio and review technical terms.
-- Record final timestamps after editing; use those in publication metadata.
+- Записать сцены и русский голос отдельно; текст в `narration.ru.txt`.
+- Убрать лишние паузы, сохранить значимые действия, проверить читаемость 1080p30 / 16:9 на телефоне.
+- Зафиксировать окончательный русский текст и тайминги.
+- Подготовить `narration.en.txt` по окончательному оригиналу; сделать проверенный английский дубляж и синхронизировать его с тем же видеорядом.
+- Подготовить субтитры RU/EN, проверить произношение терминов и фактические главы.
 
-## 7. Publication handoff
+## 7. Публикация
 
-Prepare `youtube.md` with title, description, thumbnail text, playlist, package version, demo and documentation links, final chapter timestamps, language and subtitle file. Follow [PUBLISHING.md](../PUBLISHING.md) from the repository root.
+Подготовить `youtube.md`: локализованные названия, описания, обложки, плейлист, версия пакета, ссылки, фактические таймкоды и субтитры. Следовать [инструкции по публикации](../PUBLISHING.md).
 
-## 8. Acceptance checklist
+## 8. Критерии готовности
 
-### Before recording
+### Перед записью
 
-- [ ] Scope matches the episode plan and one learning outcome.
-- [ ] Demo builds and runs on the stated released version.
-- [ ] Generated SQL and output are captured and verified.
-- [ ] Narration and screen actions are complete and consistent with the demo.
-- [ ] A timed read-through fits 3–5 minutes.
-- [ ] Recording environment contains no secrets or personal data.
+- [ ] Одна основная цель соответствует плану.
+- [ ] Демо собирается и выполняется на заявленной версии.
+- [ ] Вывод и SQL (если применимо) проверены.
+- [ ] Русский текст и действия согласованы с кодом.
+- [ ] Репетиция укладывается в 3–5 минут.
+- [ ] В кадре нет секретов или персональных данных.
 
-### Before publication
+### Перед публикацией
 
-- [ ] Final video has readable code and clear, synchronized audio.
-- [ ] Claims, captions and code match the verified demo.
-- [ ] Thumbnail, metadata and actual chapter timestamps are ready.
-- [ ] Unlisted upload reviewed; HD playback and subtitles checked.
-- [ ] Public video URL added to the course index after publication.
+- [ ] Код читается на телефоне, звук чистый и синхронизирован.
+- [ ] Технические утверждения и обе языковые версии согласованы с демо.
+- [ ] Английская дорожка проверена; готовы метаданные, субтитры и фактические таймкоды.
+- [ ] Тестовая загрузка по ссылке проверена в HD.
+- [ ] После публикации URL добавлен в индекс курса.
 
-## Responsibilities
+## Ответственность
 
-The assistant or coding agent prepares the script, demo, validation instructions, subtitles and publishing metadata. The maintainer reviews technical correctness, sets up the local software, records, approves narration, edits and publishes. Automated steps may replace manual work when an appropriate workflow has been tested.
+Ассистент или coding-агент готовит сценарии, демо, инструкции проверки, субтитры и метаданные. Автор проверяет техническую корректность, настраивает программы, записывает оригинал, утверждает дубляж, монтирует и публикует. Проверенные автоматизированные этапы могут заменять ручные.

@@ -5,7 +5,7 @@ No episodes have been recorded yet. Plans are working documents; the pilot has a
 | Episode | Status |
 |---|---|
 | [01 — Meet Nextorm](01-meet-nextorm/plan.md) | Planned |
-| [02 — Getting Started](02-getting-started/plan.md) | Pilot / CSV script and demo prepared; verification pending |
+| [02 — Getting Started](02-getting-started/plan.md) | Пилот / русский сценарий и CSV-демо готовы; проверка и запись ожидаются |
 | [03 — Queries Without Entities](03-queries-without-entities/plan.md) | Planned |
 | [04 — Entity Mapping](04-entity-mapping/plan.md) | Planned |
 | [05 — Projections](05-projections/plan.md) | Planned |

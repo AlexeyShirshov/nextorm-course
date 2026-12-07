@@ -1,12 +1,37 @@
-# YouTube publication draft
+# Метаданные YouTube — эпизод 02
 
-Status: draft; do not publish before verification and final edit.
+Статус: черновик. Оригинальный язык видео — русский. Английские метаданные и дубляж подготовить для дополнительного языка. Таймкоды уточнить после монтажа.
 
-## Title
+## Русская версия (основная)
 
-Nextorm #02 — Getting Started with C# and CSV
+**Название:** Nextorm #02 — Начало работы: C# и CSV
 
-## Description
+**Описание:**
+
+Выполним первый типизированный запрос с помощью Nextorm без базы данных. Создадим небольшой CSV-файл, опишем его строки обычным классом C#, отфильтруем и отсортируем заказы, а затем выведем каждый заказ отдельным JSON-объектом. Для примера нужен NuGet-пакет nextorm.file, который автоматически подключает основной пакет Nextorm.
+
+Исходный код: https://github.com/AlexeyShirshov/nextorm-course/tree/main/episodes/02-getting-started/Demo
+Версия Nextorm: 1.1.4
+Документация: https://github.com/AlexeyShirshov/nextorm/blob/v1.1.4/docs/ru/guide/39-file-queries.md
+GitHub: https://github.com/AlexeyShirshov/nextorm
+NuGet: https://www.nuget.org/packages/nextorm.file/1.1.4
+
+00:00 Введение
+00:20 Установка Nextorm
+00:45 Создаём CSV
+01:20 Модель строки
+01:50 Типизированный запрос
+02:40 Выполнение
+03:05 Изменяем CSV
+03:35 Итоги
+
+#dotnet #csharp #nextorm #csv
+
+Обложка: «Начало работы / C# + CSV».
+
+## Английская версия (для локализации)
+
+**Title:** Nextorm #02 — Getting Started with C# and CSV
 
 Run your first typed query with Nextorm without a database. Create a small CSV file, describe its rows with an ordinary C# class, filter and sort orders using the Nextorm file provider, print each order as a separate JSON object, and run the application again after editing the file. Install the `nextorm.file` NuGet package; it includes the core package as a dependency.
 
@@ -27,12 +52,13 @@ NuGet: https://www.nuget.org/packages/nextorm.file/1.1.4
 
 #dotnet #csharp #nextorm #csv
 
-## Upload settings
+Thumbnail: Getting Started / C# + CSV.
 
-- Playlist: Nextorm by Example; episode 02.
-- Thumbnail text: Getting Started / C# + CSV.
-- Video language: English (confirm narration choice).
-- Category: Education.
-- Replace draft chapter times with final timestamps.
-- Captions: upload reviewed captions from final narration.
-- Visibility: Unlisted for review, then Public.
+## Настройки публикации
+
+- Рекомендуемый вариант: один канал Nextorm, плейлист Nextorm by Example, один ролик с двумя дорожками; проверить доступность Advanced features.
+- Основной язык видео: русский. Английский добавить через Languages вместе с переводом названия, описания и проверенными субтитрами.
+- Дополнительная дорожка EN: синхронизированный дубляж, не автоматический непроверенный перевод.
+- Категория: Education.
+- Видимость: Unlisted для проверки, затем Public.
+- Если собственные дополнительные дорожки недоступны, не создавать второй канал автоматически; сначала оценить доступность функции и временный вариант с английскими субтитрами.
