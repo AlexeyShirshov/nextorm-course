@@ -29,5 +29,10 @@ All episodes are planned, not yet recorded. Plans are working documents, not fin
 | [23 — Bulk Operations](23-bulk-operations/plan.md) | Planned |
 | [24 — Sharding](24-sharding/plan.md) | Planned |
 | [25 — Extending Nextorm](25-extending-nextorm/plan.md) | Planned |
+| [26 — One-to-Many & Many-to-One](26-one-to-many-many-to-one/plan.md) | Planned |
+| [27 — One-to-One](27-one-to-one/plan.md) | Planned |
+| [28 — Many-to-Many](28-many-to-many/plan.md) | Planned |
+| [29 — Eager Loading: Single vs Split Query](29-eager-loading-single-vs-split/plan.md) | Planned |
+| [30 — Collection Projections](30-collection-projections/plan.md) | Planned |
 
 Each episode directory will eventually contain plan.md, narration script, Demo project, verified output, subtitle file and youtube.md. Do not commit raw footage or secrets.

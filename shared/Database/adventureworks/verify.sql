@@ -43,3 +43,39 @@ JOIN Sales.SalesOrderHeader h ON h.SalesOrderID = e.SalesOrderID
 JOIN Sales.SalesOrderDetail d ON d.SalesOrderID = h.SalesOrderID
 JOIN Production.Product p ON p.ProductID = d.ProductID
 ORDER BY d.SalesOrderDetailID;
+
+-- Optional 1:1: inspect Employee's FK to Person and the unique key on Employee.
+SELECT fk.name AS ForeignKeyName, pc.name AS EmployeeColumn, rc.name AS PersonColumn
+FROM sys.foreign_keys fk
+JOIN sys.foreign_key_columns fkc ON fkc.constraint_object_id = fk.object_id
+JOIN sys.columns pc ON pc.object_id = fkc.parent_object_id AND pc.column_id = fkc.parent_column_id
+JOIN sys.columns rc ON rc.object_id = fkc.referenced_object_id AND rc.column_id = fkc.referenced_column_id
+WHERE fk.parent_object_id = OBJECT_ID(N'HumanResources.Employee')
+  AND fk.referenced_object_id = OBJECT_ID(N'Person.Person');
+
+SELECT i.name AS KeyName, c.name AS KeyColumn, ic.key_ordinal
+FROM sys.indexes i
+JOIN sys.index_columns ic ON ic.object_id = i.object_id AND ic.index_id = i.index_id
+JOIN sys.columns c ON c.object_id = ic.object_id AND c.column_id = ic.column_id
+WHERE i.object_id = OBJECT_ID(N'HumanResources.Employee') AND i.is_primary_key = 1
+  AND ic.key_ordinal > 0
+ORDER BY ic.key_ordinal;
+
+-- Find a parent with a matching employee and another without.
+SELECT TOP (1) p.BusinessEntityID, p.FirstName, p.LastName, e.JobTitle
+FROM Person.Person p
+JOIN HumanResources.Employee e ON e.BusinessEntityID = p.BusinessEntityID
+ORDER BY p.BusinessEntityID;
+
+SELECT TOP (1) p.BusinessEntityID, p.FirstName, p.LastName
+FROM Person.Person p
+WHERE NOT EXISTS (
+    SELECT 1 FROM HumanResources.Employee e WHERE e.BusinessEntityID = p.BusinessEntityID
+)
+ORDER BY p.BusinessEntityID;
+
+-- Find a customer without orders for the optional/empty collection case.
+SELECT TOP (5) c.CustomerID
+FROM Sales.Customer c
+WHERE NOT EXISTS (SELECT 1 FROM Sales.SalesOrderHeader h WHERE h.CustomerID = c.CustomerID)
+ORDER BY c.CustomerID;

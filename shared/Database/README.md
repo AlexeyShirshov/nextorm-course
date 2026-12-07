@@ -41,6 +41,18 @@ Actual tables are Sales.Customer, Sales.SalesOrderHeader, Sales.SalesOrderDetail
 
 For a dedicated M:N demo define a writable product collection on an order model and explicitly register HasManyThrough<Product, OrderDetail, int, int> with the principal and junction key selectors. The [relationship guide](https://github.com/AlexeyShirshov/nextorm/blob/c724f1fb1b53d83399d8d395c77078bf7aa7c4d1/docs/ru/relationships/relationships.md#many-to-many-через-junction) documents HasManyThrough and JoinInto. Verify single-query LoadWith support and duplicate semantics against the selected released version before recording. Use normal joins when junction payload is part of the output.
 
+## Relationship module datasets
+
+| Episode | Relationship / dataset |
+|---|---|
+| 26 | Customer → SalesOrderHeader (1:N), reverse order → customer (N:1) |
+| 27 | Person.Person → HumanResources.Employee (optional 1:1 via BusinessEntityID; verify FK and PK in the local database) |
+| 28 | SalesOrderHeader ↔ Product via SalesOrderDetail (M:N) |
+| 29 | SalesOrderHeader → SalesOrderDetail (1:N, split vs single-query) |
+| 30 | SalesOrderHeader → SalesOrderDetail (collection slots in a projection) |
+
+The generated upstream example includes Person but not Employee. The episode 27 demo needs a minimal Employee mapping with BusinessEntityID and a display field such as JobTitle. Use read-only verification queries to select real keys and establish expected results. If the optional one-to-one example is unavailable in the installed dataset, use a small isolated SQLite fixture with a unique FK and document the substitution.
+
 ## AdventureWorks: reuse an existing server (preferred)
 
 If the sample database is already accessible, use the same connection string. In PowerShell:

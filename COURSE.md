@@ -2,7 +2,7 @@
 
 **Nextorm by Example — One feature. Five minutes.**
 
-Audience: .NET developers familiar with SQL and C#. Goal: demonstrate Nextorm features through runnable, narrowly scoped examples. First season: 25 episodes, 3–5 minutes each (~100 minutes). Episodes are individually useful but organized in learning order.
+Audience: .NET developers familiar with SQL and C#. Goal: demonstrate Nextorm features through runnable, narrowly scoped examples. First season: 30 episodes, 3–5 minutes each (~120 minutes). Episodes are individually useful but organized in learning order.
 
 ## A. Getting started
 
@@ -58,6 +58,18 @@ Audience: .NET developers familiar with SQL and C#. Goal: demonstrate Nextorm fe
 | [23 — Bulk Operations](episodes/23-bulk-operations/plan.md) | Insert many rows efficiently |
 | [24 — Sharding](episodes/24-sharding/plan.md) | Route data across multiple partitions |
 | [25 — Extending Nextorm](episodes/25-extending-nextorm/plan.md) | Extend behavior without modifying the core |
+
+## G. Relationships and related data
+
+| Episode | Learning outcome |
+|---|---|
+| [26 — One-to-Many & Many-to-One](episodes/26-one-to-many-many-to-one/plan.md) | Declare and load customer/order relationships |
+| [27 — One-to-One](episodes/27-one-to-one/plan.md) | Load optional references via HasOneToOne |
+| [28 — Many-to-Many](episodes/28-many-to-many/plan.md) | Map and load a junction-backed collection |
+| [29 — Eager Loading: Single vs Split Query](episodes/29-eager-loading-single-vs-split/plan.md) | Compare single-query and batched split-query loading |
+| [30 — Collection Projections](episodes/30-collection-projections/plan.md) | Project nested collections into result objects |
+
+Episode IDs are stable; module G is numbered 26–30 to preserve existing links. After completing basic queries (01–11), watch this module before advanced application integration or performance topics. The playlist can follow this learning order independently of the episode IDs.
 
 ## Shared conventions
 

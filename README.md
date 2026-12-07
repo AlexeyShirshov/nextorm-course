@@ -8,8 +8,9 @@ The course is in preparation. Each episode will include runnable code, a video a
 
 ## Course materials
 
-- [Course syllabus](COURSE.md) — 25 episodes across six modules.
+- [Course syllabus](COURSE.md) — 30 episodes across seven modules.
 - [Episode plans](episodes/README.md) — individual demonstration outlines and production status.
+- [Shared demo databases](shared/Database/README.md) — AdventureWorks, relationships and provider fixtures.
 - [Production guide](PRODUCTION.md) — screen recording, narration, editing and quality checks.
 - [Publishing guide](PUBLISHING.md) — YouTube channel, playlist, metadata and release workflow.
 - [Contributing to course materials](CONTRIBUTING.md) — how to prepare and validate examples.
@@ -22,4 +23,4 @@ The course is in preparation. Each episode will include runnable code, a video a
 
 ## Status
 
-Planned first season: 25 independent videos, 3–5 minutes each. The pilot is episode 02, **Getting Started**. No videos have been published yet.
+Planned first season: 30 independent videos, 3–5 minutes each. The pilot is episode 02, **Getting Started**. No videos have been published yet.

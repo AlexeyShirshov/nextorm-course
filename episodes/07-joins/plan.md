@@ -16,6 +16,10 @@ Retrieve customer information with orders.
 | 03:10–04:10 | demonstrate unmatched rows. Execute the example and show actual output or SQL where relevant. |
 | 04:10–04:30 | Summarize the learning outcome and point to the source example and documentation. |
 
+## Scope boundary
+
+This episode covers flat SQL joins and result projections. Loading navigations, relationship metadata and nested object graphs are covered separately in [episodes 26–30](../../COURSE.md#g-relationships-and-related-data).
+
 ## Reference
 
 - [Official Nextorm documentation](https://github.com/AlexeyShirshov/nextorm/blob/main/docs/ru/guide/04-joins.md)
