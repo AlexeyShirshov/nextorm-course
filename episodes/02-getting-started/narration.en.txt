@@ -1,4 +1,4 @@
-Let's run our first Nextorm query without installing a database or even a database provider. We will use a small CSV file containing three orders. Our task is to find the paid orders, sort them by identifier, and display them as JSON.
+Let's run our first Nextorm query without installing a database or even a database provider. We will use a small CSV file containing three orders. Our task is to find the paid orders, sort them by identifier, and display each order on a separate line.
 
 We only need a .NET eleven console application and the nextorm NuGet package. This course uses version one point one point three, which introduced the file context. No SQLite package or database server is needed.
 
@@ -6,9 +6,9 @@ Here is our data. The first line contains the column names. The next three lines
 
 To read the file, we describe a row with an ordinary C sharp class. Each column name matches the corresponding public property exactly. No mapping attributes are required. The numeric values are read as integers, and the status as a string.
 
-File context dot CSV points Nextorm at the file. The project copies the file next to the executable, so we use that path. From of Order gives us a typed query. Where keeps only paid orders. Order by sorts them by identifier. To list reads the matching rows into a list. We serialize the resulting list as indented JSON with the built-in System.Text.Json library. No additional package is required. Nextorm reads the file directly; it does not generate SQL.
+File context dot CSV points Nextorm at the file. The project copies the file next to the executable, so we use that path. From of Order gives us a typed query. Where keeps only paid orders. Order by sorts them by identifier. To list reads the matching rows into a list. We use a simple foreach loop to print each order, including its identifier, status and total in cents. Nextorm reads the file directly; it does not generate SQL.
 
-Run the application. The JSON array contains orders one and three, including their status and total in cents. The pending order was excluded, and the results are sorted even though the source file is not.
+Run the application. The output contains orders one and three, one per line, including their status and total in cents. The pending order was excluded, and the results are sorted even though the source file is not.
 
 Let's add one more paid order to the CSV and run the same program again. The new order appears without any changes to the query. This is a read-only file context: we changed the source file ourselves, not through Nextorm.
 

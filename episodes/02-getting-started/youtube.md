@@ -8,7 +8,7 @@ Nextorm #02 — Getting Started with C# and CSV
 
 ## Description
 
-Run your first typed query with Nextorm without a database. Create a small CSV file, describe its rows with an ordinary C# class, filter and sort orders using FileContext, display the results as formatted JSON, and run the application again after editing the file. Only the core Nextorm NuGet package is required.
+Run your first typed query with Nextorm without a database. Create a small CSV file, describe its rows with an ordinary C# class, filter and sort orders using FileContext, print each order on a separate line, and run the application again after editing the file. Only the core Nextorm NuGet package is required.
 
 Source code: https://github.com/AlexeyShirshov/nextorm-course/tree/main/episodes/02-getting-started/Demo
 Nextorm version: 1.1.3
