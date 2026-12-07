@@ -6,8 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="nextorm" Version="1.1.3" />
-    <PackageReference Include="nextorm.sqlite" Version="1.1.3" />
+    <PackageReference Include="nextorm" Version="1.1.4" />
+    <PackageReference Include="nextorm.sqlite" Version="1.1.4" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="../../../shared/Database/sqlite/quickstart.sql"

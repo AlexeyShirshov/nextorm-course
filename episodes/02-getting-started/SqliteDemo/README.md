@@ -1,6 +1,6 @@
 # Optional SQLite follow-on demo
 
-This preserves the earlier relational example; it is not shown in the CSV-first pilot. Requires .NET 11 and NuGet access. Run from this directory:
+This preserves the earlier relational example; it is not shown in the CSV-first pilot. Requires .NET 11 and NuGet access. The `nextorm` and `nextorm.sqlite` packages are pinned to 1.1.4. Run from this directory:
 
 ```shell
 dotnet run

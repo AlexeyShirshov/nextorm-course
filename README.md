@@ -23,4 +23,4 @@ The course is in preparation. Each episode will include runnable code, a video a
 
 ## Status
 
-Planned first season: 30 independent videos, 3–5 minutes each. The pilot is episode 02, **Getting Started** (a first query over CSV using FileContext). No videos have been published yet.
+Planned first season: 30 independent videos, 3–5 minutes each. The pilot is episode 02, **Getting Started** (a first query over CSV using the Nextorm file provider). No videos have been published yet.

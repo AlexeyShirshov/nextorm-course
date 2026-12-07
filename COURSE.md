@@ -9,7 +9,7 @@ Audience: .NET developers familiar with SQL and C#. Goal: demonstrate Nextorm fe
 | Episode | Learning outcome |
 |---|---|
 | [01 — Meet Nextorm](episodes/01-meet-nextorm/plan.md) | Explain the role of a typed SQL builder and row mapper |
-| [02 — Getting Started](episodes/02-getting-started/plan.md) | Query a hand-written CSV with FileContext and no database |
+| [02 — Getting Started](episodes/02-getting-started/plan.md) | Query a hand-written CSV with the file provider and no database |
 | [03 — Queries Without Entities](episodes/03-queries-without-entities/plan.md) | Read an existing table without declaring an entity |
 | [04 — Entity Mapping](episodes/04-entity-mapping/plan.md) | Map existing tables to CLR types |
 | [05 — Projections](episodes/05-projections/plan.md) | Fetch exactly the columns needed |
@@ -73,7 +73,7 @@ Episode IDs are stable; module G is numbered 26–30 to preserve existing links.
 
 ## Shared conventions
 
-Use [AdventureWorks 2022](shared/Database/README.md) from the existing Nextorm examples as the main relational dataset for read-only queries, relationships and realistic workloads. Start episode 02 with a hand-written CSV and the core FileContext API (no database or SQL generation). Retain the SQLite in-memory example as optional relational follow-on material and for isolated write demos. Reuse Aviasales (PostgreSQL) and Hits (ClickHouse) for provider-specific examples as appropriate; vector search and sharding may need dedicated fixtures. Do not mutate the shared AdventureWorks example volume. Each episode selects its provider explicitly. All C# demo and supporting host projects target .NET 11 (`net11.0`). Pin a released NuGet version in each demo. Show execution output and important limits; show real generated SQL when the selected provider generates SQL. Never present unverified benchmark numbers or unsupported APIs. English code and on-screen titles; narration language remains to be decided.
+Use [AdventureWorks 2022](shared/Database/README.md) from the existing Nextorm examples as the main relational dataset for read-only queries, relationships and realistic workloads. Start episode 02 with a hand-written CSV and the `nextorm.file` provider and standard `DataContextBuilder.UseCsv` API (no database or SQL generation). Retain the SQLite in-memory example as optional relational follow-on material and for isolated write demos. Reuse Aviasales (PostgreSQL) and Hits (ClickHouse) for provider-specific examples as appropriate; vector search and sharding may need dedicated fixtures. Do not mutate the shared AdventureWorks example volume. Each episode selects its provider explicitly. All C# demo and supporting host projects target .NET 11 (`net11.0`). Pin a released NuGet version in each demo. Show execution output and important limits; show real generated SQL when the selected provider generates SQL. Never present unverified benchmark numbers or unsupported APIs. English code and on-screen titles; narration language remains to be decided.
 
 ## Release order
 

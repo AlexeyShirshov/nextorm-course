@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="nextorm" Version="1.1.3" />
+    <PackageReference Include="nextorm.file" Version="1.1.4" />
     <None Update="orders.csv" CopyToOutputDirectory="Always" />
   </ItemGroup>
 </Project>
