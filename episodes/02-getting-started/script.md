@@ -8,7 +8,7 @@ Status: script and demo prepared; build/run and rehearsal pending.
 - Audience: C#/.NET developers familiar with basic SQL.
 - Target duration: 4:30, adjustable to 3–5 minutes.
 - Narration: English working draft; maintainer approval pending.
-- SDK: .NET 10; Nextorm and nextorm.sqlite 1.1.3 (released 2026-12-03).
+- SDK: .NET 11; Nextorm and nextorm.sqlite 1.1.3 (released 2026-12-03).
 - Demo: [Demo/Program.cs](Demo/Program.cs), [Demo/Demo.csproj](Demo/Demo.csproj).
 - Reference: [Quickstart at v1.1.3](https://github.com/AlexeyShirshov/nextorm/blob/v1.1.3/docs/ru/getting-started/02-quickstart.md), [batch SQL preview](https://github.com/AlexeyShirshov/nextorm/blob/v1.1.3/docs/guide/25-sql-batch.md).
 
@@ -19,7 +19,7 @@ Use a fresh scratch console project for installation shots, and the committed De
 Setup commands for the scratch project:
 
 ```shell
-dotnet new console -n Demo -f net10.0
+dotnet new console -n Demo -f net11.0
 cd Demo
 dotnet add package nextorm --version 1.1.3
 dotnet add package nextorm.sqlite --version 1.1.3
@@ -40,7 +40,7 @@ Record each row as a separate take. English narration below is verbatim draft, n
 | Time | Scene | Narration | Screen actions | Editing notes |
 |---|---|---|---|---|
 | 00:00–00:20 | Intro → Execution | In this episode, we will run our first strongly typed SQL query with Nextorm. We will use a small SQLite database that lives entirely in memory. There is no database server to install or configure. By the end, we will have a working console application. | Show the title Getting Started, then briefly show the three expected output lines, labeled preview. | Short title, no music. |
-| 00:20–00:55 | Code / terminal | Start with a .NET ten console application. Nextorm is distributed as a core NuGet package and separate database provider packages. For this example, install nextorm and nextorm dot sqlite. We will use version one point one point three in both references so that the example is reproducible. You can also clone the completed project from the course repository. | In a temporary empty working directory show dotnet new console -n Demo -f net10.0, cd Demo, and the two pinned package install commands. Cut restore waiting. Switch to the prepared course project. | Do not overwrite the committed Demo directory. Make the package commands readable. |
+| 00:20–00:55 | Code / terminal | Start with a .NET eleven console application. Nextorm is distributed as a core NuGet package and separate database provider packages. For this example, install nextorm and nextorm dot sqlite. We will use version one point one point three in both references so that the example is reproducible. You can also clone the completed project from the course repository. | In a temporary empty working directory show dotnet new console -n Demo -f net11.0, cd Demo, and the two pinned package install commands. Cut restore waiting. Switch to the prepared course project. | Do not overwrite the committed Demo directory. Make the package commands readable. |
 | 00:55–01:30 | Code | First, we create a SQLite data context. The connection string uses an in-memory database, so each run starts with a fresh database. The data context builder is where we can configure Nextorm. Here, we enable multiline batch SQL to make the generated statements easier to read later. | Open Program.cs; highlight the SqliteDataContext constructor and DataContextBuilder. Show the two small seed arrays. | Keep both constructor lines visible. |
 | 01:30–02:10 | Code | Next, we describe the shape of the data. In this example, the entities are interfaces. The SQL table attribute identifies the table; the column attributes map C sharp property names to actual database columns. The key attribute marks the primary key. We do not need to instantiate these interfaces. Nextorm uses the mapping when it builds SQL. | Scroll to IOrder and ICustomer at the bottom of Program.cs. Highlight SqlTable, Key, Column and the Id and Status properties. | Avoid showing the entire file in tiny font. |
 | 02:10–02:55 | Code | We need a little test data before we can query it. The batch builder lets us create tables, insert the sample customers and orders, and read the results in one ordered operation. Raw supplies the two fixed create table statements. Insert uses our mapped types and the seed arrays. You can use an existing database instead; this setup is only for a self-contained example. We will cover batching and inserts in dedicated episodes. | Show the Raw calls, then the Insert calls. Briefly show the arrays again. Do not type the entire SQL or data fixture live. | Use two takes and a cut between DDL and inserts. |

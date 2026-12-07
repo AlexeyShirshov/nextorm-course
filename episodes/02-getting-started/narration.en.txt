@@ -1,6 +1,6 @@
 In this episode, we will run our first strongly typed SQL query with Nextorm. We will use a small SQLite database that lives entirely in memory. There is no database server to install or configure. By the end, we will have a working console application.
 
-Start with a .NET ten console application. Nextorm is distributed as a core NuGet package and separate database provider packages. For this example, install nextorm and nextorm dot sqlite. We will use version one point one point three in both references so that the example is reproducible. You can also clone the completed project from the course repository.
+Start with a .NET eleven console application. Nextorm is distributed as a core NuGet package and separate database provider packages. For this example, install nextorm and nextorm dot sqlite. We will use version one point one point three in both references so that the example is reproducible. You can also clone the completed project from the course repository.
 
 First, we create a SQLite data context. The connection string uses an in-memory database, so each run starts with a fresh database. The data context builder is where we can configure Nextorm. Here, we enable multiline batch SQL to make the generated statements easier to read later.
 

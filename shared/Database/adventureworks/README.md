@@ -1,6 +1,6 @@
 # AdventureWorks course database host
 
-Prefer an already running demo server via ADVENTUREWORKS_CONNECTION (no extra database copy). If no server is available, this small .NET 10 console host compiles the original Nextorm example's DemoDatabase.cs directly from a local checkout, starts its Testcontainers SQL Server instance, verifies one table and keeps the container alive until Enter.
+Prefer an already running demo server via ADVENTUREWORKS_CONNECTION (no extra database copy). If no server is available, this small .NET 11 console host compiles the original Nextorm example's DemoDatabase.cs directly from a local checkout, starts its Testcontainers SQL Server instance, verifies one table and keeps the container alive until Enter.
 
 Upstream reference commit: [c724f1f](https://github.com/AlexeyShirshov/nextorm/commit/c724f1fb1b53d83399d8d395c77078bf7aa7c4d1). The host's package versions match that checkout's central package versions. Use that revision or verify compatibility when using a newer checkout.
 

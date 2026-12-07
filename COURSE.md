@@ -73,7 +73,7 @@ Episode IDs are stable; module G is numbered 26–30 to preserve existing links.
 
 ## Shared conventions
 
-Use [AdventureWorks 2022](shared/Database/README.md) from the existing Nextorm examples as the main relational dataset for read-only queries, relationships and realistic workloads. Retain the official SQLite in-memory quickstart for episode 02 and isolated write demos. Reuse Aviasales (PostgreSQL) and Hits (ClickHouse) for provider-specific examples as appropriate; vector search and sharding may need dedicated fixtures. Do not mutate the shared AdventureWorks example volume. Each episode selects its provider explicitly. Pin a released NuGet version in each demo. Show the real generated SQL, execution output and any important limits. Never present unverified benchmark numbers or unsupported APIs. English code and on-screen titles; narration language remains to be decided.
+Use [AdventureWorks 2022](shared/Database/README.md) from the existing Nextorm examples as the main relational dataset for read-only queries, relationships and realistic workloads. Retain the official SQLite in-memory quickstart for episode 02 and isolated write demos. Reuse Aviasales (PostgreSQL) and Hits (ClickHouse) for provider-specific examples as appropriate; vector search and sharding may need dedicated fixtures. Do not mutate the shared AdventureWorks example volume. Each episode selects its provider explicitly. All C# demo and supporting host projects target .NET 11 (`net11.0`). Pin a released NuGet version in each demo. Show the real generated SQL, execution output and any important limits. Never present unverified benchmark numbers or unsupported APIs. English code and on-screen titles; narration language remains to be decided.
 
 ## Release order
 

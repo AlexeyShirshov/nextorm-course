@@ -1,6 +1,6 @@
 # Getting Started demo
 
-Requires the .NET 10 SDK and NuGet access. No external database.
+Requires the .NET 11 SDK and NuGet access. No external database.
 
 ```shell
 dotnet run

@@ -9,7 +9,7 @@
 - **Target duration:** 3–5 minutes.
 - **Narration language:** [EN/RU; decide before recording.]
 - **Nextorm version:** [Exact released NuGet version.]
-- **Provider / .NET SDK:** [Provider, database version if applicable, SDK.]
+- **Provider / .NET SDK:** [Provider, database version if applicable]; .NET 11 SDK (`net11.0`).
 - **Demo:** [Relative path to runnable project.]
 - **References:** [Official documentation for this feature.]
 

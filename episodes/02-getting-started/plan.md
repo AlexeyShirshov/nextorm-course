@@ -29,7 +29,7 @@ Run a first query without a database server.
 
 ## Preparation and acceptance
 
-- [x] Pin Nextorm 1.1.3 and .NET 10; no server required.
+- [x] Pin Nextorm 1.1.3 and .NET 11; no server required.
 - [ ] Create a reproducible Demo project with synthetic data; build and run it.
 - [ ] Verify actual SQL/output against the documentation and note limitations.
 - [ ] Write and review narration script; adjust timing after recording.
