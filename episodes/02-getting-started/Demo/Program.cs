@@ -1,3 +1,4 @@
+using System.Text.Json;
 using NextORM.Core;
 
 var path = Path.Combine(
@@ -10,4 +11,4 @@ var orders = FileContext.Csv(path)
     .ToList();
 
 foreach (var order in orders)
-    Console.WriteLine($"{order.Id}: {order.Status}, {order.TotalCents} cents");
+    Console.WriteLine(JsonSerializer.Serialize(order));
