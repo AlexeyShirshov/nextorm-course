@@ -1,11 +1,11 @@
 # Episode index
 
-All episodes are planned, not yet recorded. Plans are working documents, not final scripts.
+No episodes have been recorded yet. Plans are working documents; the pilot has a separate recording script and Demo.
 
 | Episode | Status |
 |---|---|
 | [01 — Meet Nextorm](01-meet-nextorm/plan.md) | Planned |
-| [02 — Getting Started](02-getting-started/plan.md) | Pilot / planned |
+| [02 — Getting Started](02-getting-started/plan.md) | Pilot / script and demo prepared; verification pending |
 | [03 — Queries Without Entities](03-queries-without-entities/plan.md) | Planned |
 | [04 — Entity Mapping](04-entity-mapping/plan.md) | Planned |
 | [05 — Projections](05-projections/plan.md) | Planned |

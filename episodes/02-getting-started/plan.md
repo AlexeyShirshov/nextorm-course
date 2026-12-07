@@ -1,6 +1,6 @@
 # 02 — Getting Started
 
-Status: planned (technical pilot). Target duration: 4:30 (3–5 minutes acceptable).
+Status: script and demo prepared (technical pilot); build/run and rehearsal pending. Target duration: 4:30 (3–5 minutes acceptable).
 
 ## Learning outcome
 
@@ -16,13 +16,20 @@ Run a first query without a database server.
 | 03:10–04:10 | run dotnet run. Execute the example and show actual output or SQL where relevant. |
 | 04:10–04:30 | Summarize the learning outcome and point to the source example and documentation. |
 
+## Production materials
+
+- [Recording script](script.md)
+- [English narration](narration.en.txt)
+- [Demo project](Demo/)
+- [YouTube metadata draft](youtube.md)
+
 ## Reference
 
 - [Official Nextorm documentation](https://github.com/AlexeyShirshov/nextorm/blob/main/docs/ru/getting-started/02-quickstart.md)
 
 ## Preparation and acceptance
 
-- [ ] Pin a released Nextorm package version and document provider prerequisites.
+- [x] Pin Nextorm 1.1.3 and .NET 10; no server required.
 - [ ] Create a reproducible Demo project with synthetic data; build and run it.
 - [ ] Verify actual SQL/output against the documentation and note limitations.
 - [ ] Write and review narration script; adjust timing after recording.

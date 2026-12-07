@@ -1,0 +1,15 @@
+In this episode, we will run our first strongly typed SQL query with Nextorm. We will use a small SQLite database that lives entirely in memory. There is no database server to install or configure. By the end, we will have a working console application.
+
+Start with a .NET ten console application. Nextorm is distributed as a core NuGet package and separate database provider packages. For this example, install nextorm and nextorm dot sqlite. We will use version one point one point three in both references so that the example is reproducible. You can also clone the completed project from the course repository.
+
+First, we create a SQLite data context. The connection string uses an in-memory database, so each run starts with a fresh database. The data context builder is where we can configure Nextorm. Here, we enable multiline batch SQL to make the generated statements easier to read later.
+
+Next, we describe the shape of the data. In this example, the entities are interfaces. The SQL table attribute identifies the table; the column attributes map C sharp property names to actual database columns. The key attribute marks the primary key. We do not need to instantiate these interfaces. Nextorm uses the mapping when it builds SQL.
+
+We need a little test data before we can query it. The batch builder lets us create tables, insert the sample customers and orders, and read the results in one ordered operation. Raw supplies the two fixed create table statements. Insert uses our mapped types and the seed arrays. You can use an existing database instead; this setup is only for a self-contained example. We will cover batching and inserts in dedicated episodes.
+
+Here is the actual query. From selects the mapped orders table. Order by sorts the rows by the order identifier. Select defines the result shape: just the identifier and status. Nextorm translates the query into SQL and reads the returned values into an anonymous C sharp type. To list async executes the batch and collects the rows.
+
+Run the application. We get three orders, in the expected order, with two paid and one pending. Now run it again with the SQL option. This calls To SQL to render the batch before executing it. Look at the final select statement. It reads only the two columns that we requested, even though the table and mapping contain more columns.
+
+That is your first Nextorm query: install the provider, describe the data, build a typed query, and execute it. The complete example and the documentation are linked below. In the next episode, we will see how to query a table without declaring an entity at all.
