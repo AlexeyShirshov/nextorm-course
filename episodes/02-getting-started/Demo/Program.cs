@@ -1,3 +1,4 @@
+using System.Text.Json;
 using NextORM.Core;
 
 var path = Path.Combine(
@@ -9,5 +10,7 @@ var orders = FileContext.Csv(path)
     .OrderBy(o => o.Id)
     .ToList();
 
-foreach (var order in orders)
-    Console.WriteLine($"{order.Id}: {order.Status}");
+var json = JsonSerializer.Serialize(orders,
+    new JsonSerializerOptions { WriteIndented = true });
+
+Console.WriteLine(json);
