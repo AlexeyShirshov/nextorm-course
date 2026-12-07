@@ -73,7 +73,7 @@ Use a local demo instance only. Never commit or record the connection string. Ru
 
 ## AdventureWorks: provision through the existing example
 
-The upstream example restores AdventureWorks2022.bak via Testcontainers and caches it in the named volume nextorm-examples-adventureworks-data. It downloads the official backup once. The upstream example disposes its container when it exits, so it is not itself a permanent database service. To run independent course demos against the same live container, use [the course database host](adventureworks/README.md), which links the upstream DemoDatabase.cs rather than duplicating provisioning logic.
+The upstream example restores AdventureWorks2022.bak via Testcontainers and caches it in the named volume nextorm-examples-adventureworks-data. It downloads the official backup once. The upstream example disposes its container when it exits, so it is not itself a permanent database service. To run independent course demos against the same live container, use [the course database host](adventureworks/README.md), which contains a pinned copy of the upstream DemoDatabase.cs and its MIT license. The host can be built without a separate Nextorm checkout.
 
 Avoid concurrent access to the named volume from multiple SQL Server containers. Do not set NEXTORM_EXAMPLES_RELOAD=true unless you intentionally want to delete that upstream example volume. Use a disposable SQLite database or a separate disposable server/database for INSERT/UPDATE/DELETE/transactions. The shared AdventureWorks dataset is read-only by course convention.
 
@@ -87,4 +87,4 @@ Avoid concurrent access to the named volume from multiple SQL Server containers.
 - [Hits](https://github.com/AlexeyShirshov/nextorm/tree/c724f1fb1b53d83399d8d395c77078bf7aa7c4d1/examples/nextorm.examples.clickhouse.analytics) — ClickHouse analytics.
 - [OpenCode report](https://github.com/AlexeyShirshov/nextorm/tree/c724f1fb1b53d83399d8d395c77078bf7aa7c4d1/examples/nextorm.examples.oc-report) — SQLite and NativeAOT reference.
 
-No provider has been provisioned in the course repository yet. The initial course database host requires a local upstream checkout, NuGet restore, a running container runtime and the database backup.
+No provider has been provisioned in the course repository yet. The course database host requires .NET 11 and NuGet restore to build. Running it requires an existing AdventureWorks connection or a Docker-compatible container runtime and access to the official backup (cached locally after download). No separate Nextorm source checkout is required.
